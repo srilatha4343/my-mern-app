@@ -1,0 +1,13 @@
+const express = require('express');
+const mongoose = require('mongoose');
+
+const app = express();
+
+// Connecting to your 'my-mongodb' container
+mongoose.connect('mongodb://localhost:27017/mern_test')
+  .then(() => console.log("✅ Database linked successfully!"))
+  .catch(err => console.log("❌ Database connection failed:", err));
+
+app.get('/', (req, res) => res.send('API is working!'));
+
+app.listen(5000, () => console.log("🚀 Server started on port 5000"));
